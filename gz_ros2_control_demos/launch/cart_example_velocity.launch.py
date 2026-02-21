@@ -98,34 +98,26 @@ def generate_launch_description():
     return LaunchDescription([
         # Launch gazebo environment
         IncludeLaunchDescription(
+                PythonLaunchDescriptionSource(
+                        [PathJoinSubstitution([FindPackageShare('ros_gz_sim'),
+                            'launch',
+                            'gz_sim.launch.py'])]
+                ),
+                launch_arguments=[('gz_args', ['-r -s -v1 empty.sdf'])],
+            ),
+            
+        IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
                 [PathJoinSubstitution([FindPackageShare('ros_gz_sim'),
-                                       'launch',
-                                       'gz_sim.launch.py'])]),
-            launch_arguments=[('gz_args', [gz_args, ' -r -s -v 1 empty.sdf'])]),
-            IncludeLaunchDescription(
-            PythonLaunchDescriptionSource(
-                [PathJoinSubstitution([FindPackageShare('ros_gz_sim'),
-                                       'launch',
-                                       'gz_sim.launch.py'])]),
-            launch_arguments=[('gz_args', [gz_args, ' -g -v 1'])]),
-        
-        RegisterEventHandler(
-            event_handler=OnProcessExit(
-                target_action=gz_spawn_entity,
-                on_exit=[joint_state_broadcaster_spawner],
-            )
-        ),
-        RegisterEventHandler(
-            event_handler=OnProcessExit(
-                target_action=joint_state_broadcaster_spawner,
-                on_exit=[joint_trajectory_controller_spawner,
-                         imu_sensor_broadcaster_spawner],
-            )
-        ),
+                        'launch',
+                        'gz_sim.launch.py'])]
+                ),
+                launch_arguments=[('gz_args', ['-g -v1 '])]
+    ),
         bridge,
         node_robot_state_publisher,
         gz_spawn_entity,
+        joint_state_broadcaster_spawner,
         # Launch Arguments
         DeclareLaunchArgument(
             'use_sim_time',
