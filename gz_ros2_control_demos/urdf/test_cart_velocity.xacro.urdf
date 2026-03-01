@@ -162,7 +162,7 @@
   </gazebo>
 
   <gazebo>
-    <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+    <plugin filename="C:/Users/tabor/OneDrive/Documents/mqp/ros2_ws/install/gz_ros2_control/bin/gz_ros2_control-system.dll" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
       <parameters>$(find gz_ros2_control_demos)/config/cart_controller_velocity.yaml</parameters>
     </plugin>
     <plugin

@@ -118,6 +118,9 @@ def generate_launch_description():
         node_robot_state_publisher,
         gz_spawn_entity,
         joint_state_broadcaster_spawner,
+        joint_trajectory_controller_spawner,
+        imu_sensor_broadcaster_spawner,
+
         # Launch Arguments
         DeclareLaunchArgument(
             'use_sim_time',
