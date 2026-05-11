@@ -8,6 +8,7 @@ export_windows_symbols()
 if(NOT WIN32)
   add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
+add_compile_definitions(_USE_MATH_DEFINES)
 
 find_package(ament_cmake REQUIRED)
 find_package(geometry_msgs REQUIRED)
