@@ -95,6 +95,14 @@ def generate_launch_description():
         output='screen'
     )
 
+    gui = IncludeLaunchDescription(
+          PythonLaunchDescriptionSource(
+            [PathJoinSubstitution([FindPackageShare('ros_gz_sim'),
+                                    'launch',
+                                    'gz_sim.launch.py'])]),
+        launch_arguments=[('gz_args', [' -g -v 1'])])
+
+
     return LaunchDescription([
         # Launch gazebo environment
         IncludeLaunchDescription(
@@ -102,13 +110,17 @@ def generate_launch_description():
                 [PathJoinSubstitution([FindPackageShare('ros_gz_sim'),
                                        'launch',
                                        'gz_sim.launch.py'])]),
-            launch_arguments=[('gz_args', [gz_args, ' -r -v 1 empty.sdf'])]),
+            launch_arguments=[('gz_args', [gz_args, ' -r -s -v1 empty.sdf'])]),
+
         RegisterEventHandler(
             event_handler=OnProcessExit(
                 target_action=gz_spawn_entity,
-                on_exit=[joint_state_broadcaster_spawner],
+                on_exit=[joint_state_broadcaster_spawner,gui],
             )
         ),
+
+
+        
         RegisterEventHandler(
             event_handler=OnProcessExit(
                 target_action=joint_state_broadcaster_spawner,
